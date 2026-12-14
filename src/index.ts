@@ -11,8 +11,6 @@ import dashboardRoutes from './routes/dashboard';
 
 const app = express();
 
-console.log('CLIENT_URL:', process.env.CLIENT_URL);
-
 app.use(cors({
   origin: process.env.CLIENT_URL || 'http://localhost:5173',
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
@@ -21,6 +19,10 @@ app.use(cors({
 }));
 
 app.use(express.json());
+
+app.get('/', (req: Request, res: Response) => {
+  res.send('API is running');
+});
 
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
